@@ -1,0 +1,22 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sandMarkG" x1="30" y1="20" x2="98" y2="102" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4A17D6"/>
+      <stop offset="0.5" stop-color="#3E4CEC"/>
+      <stop offset="1" stop-color="#79B0FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M27 92
+           c-6 2-10-2-8-8
+           c4-13 12-28 20-40
+           c2-3 6-3 8 1
+           c5 12 8 24 13 33
+           c3 6 8 10 14 11
+           c5 1 7 6 3 10
+           c-5 5-13 3-18-4
+           c-4-6-7-14-9-22
+           c-3 9-8 16-14 21
+           c-6 5-14 8-22 8 z"
+        fill="url(#sandMarkG)"/>
+  <path d="M27 92c-6 2-10-2-8-8c1-3 3-7 5-10c-1 6 0 12 3 18z" fill="#3A12C4"/>
+</svg>

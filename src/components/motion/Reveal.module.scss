@@ -1,0 +1,15 @@
+.reveal {
+  // visible by default (SSR / no-JS / reduced-motion)
+  &[data-state="armed"] {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  &[data-state="shown"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

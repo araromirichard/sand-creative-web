@@ -1,0 +1,35 @@
+@use "../../styles/theme" as *;
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation-name: scroll;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+
+  &[data-static="true"] &__track {
+    animation: none;
+    flex-wrap: wrap;
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

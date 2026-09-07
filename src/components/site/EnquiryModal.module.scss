@@ -1,0 +1,173 @@
+@use "../../styles/theme" as *;
+
+.enquiry {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 12, 10, 0.55);
+    backdrop-filter: blur(3px);
+    border: 0;
+    cursor: pointer;
+  }
+
+  &__panel {
+    position: relative;
+    width: min(560px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(28px, 5vw, 48px);
+    box-shadow: 0 40px 120px -30px rgba(12, 12, 10, 0.5);
+  }
+
+  &__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    color: var(--muted);
+    transition: color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+
+    &:hover {
+      color: var(--ink);
+      transform: rotate(90deg);
+    }
+  }
+
+  &__title {
+    font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem);
+    margin: 12px 0 8px;
+  }
+
+  &__lede {
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+
+    a {
+      @include underline-link;
+    }
+  }
+
+  &__form {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  &__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+
+    @include below($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    span {
+      @include kicker;
+      font-size: 0.625rem;
+    }
+
+    input,
+    select,
+    textarea {
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 2px;
+      border-radius: 0;
+      transition: border-color 0.3s var(--ease-out);
+
+      &:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236c665c' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+    }
+  }
+
+  &__error {
+    color: #b23a3a;
+    font-size: 0.85rem;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  &__submit {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 15px 28px;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: background 0.3s var(--ease-out);
+
+    &:hover:not(:disabled) {
+      background: var(--accent);
+    }
+    &:disabled {
+      opacity: 0.55;
+      cursor: progress;
+    }
+  }
+
+  &__note {
+    font-size: 0.8rem;
+    color: var(--muted);
+
+    a {
+      @include underline-link;
+    }
+  }
+
+  &__done {
+    padding: 8px 0;
+
+    .kicker {
+      color: var(--accent);
+    }
+  }
+}

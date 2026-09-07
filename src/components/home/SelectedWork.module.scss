@@ -1,0 +1,135 @@
+@use "../../styles/theme" as *;
+
+.work {
+  padding-top: clamp(56px, 8vw, 108px);
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    font-size: var(--step-3);
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 56px;
+
+    @include below($bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+
+  &__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 52px 1fr auto 60px;
+    align-items: center;
+    gap: 28px;
+    padding: 26px 8px 26px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    transition: background 0.4s var(--ease-out), padding-left 0.4s var(--ease-out);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    @include below($bp-sm) {
+      grid-template-columns: 40px 1fr;
+      row-gap: 6px;
+    }
+
+    &--active {
+      background: color-mix(in srgb, var(--accent) 6%, transparent);
+      padding-left: 22px;
+
+      &::before {
+        transform: scaleY(1);
+        transform-origin: top;
+      }
+    }
+  }
+
+  &__num {
+    color: var(--accent);
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    letter-spacing: 0.04em;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__name {
+    font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem);
+    line-height: 1.05;
+  }
+
+  &__sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  &__cat {
+    @include kicker;
+    font-size: 0.6rem;
+
+    @include below($bp-sm) {
+      grid-column: 2;
+    }
+  }
+
+  &__year {
+    color: var(--muted);
+    text-align: right;
+
+    @include below($bp-sm) {
+      display: none;
+    }
+  }
+
+  &__preview {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+    height: fit-content;
+
+    @include below($bp-lg) {
+      display: none;
+    }
+  }
+
+  &__previewInner {
+    position: relative;
+  }
+
+  &__previewCaption {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+}

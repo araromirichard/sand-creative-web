@@ -1,0 +1,216 @@
+{
+  "nav": {
+    "work": "Work",
+    "studio": "Studio",
+    "promotions": "Promotions",
+    "contact": "Contact",
+    "startProject": "Start a project",
+    "startEnquiry": "Start a quick enquiry",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "switchLight": "Switch to light mode",
+    "switchDark": "Switch to dark mode",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode"
+  },
+  "home": {
+    "kicker": "Audiovisual & Creative Company, Lagos Nigeria",
+    "titleBefore": "We bring your ",
+    "titleAccent": "vision",
+    "titleAfter": " to life.",
+    "lede": "From large-format screen installations to professional event sound, photography and podcast production. We design, build and run the systems behind unforgettable experiences.",
+    "seeWork": "See our work",
+    "startProject": "Start a project",
+    "services": [
+      "Screen & Digital Billboards",
+      "Audio Installation",
+      "Event Sound Production",
+      "Photo & Video",
+      "Podcast Production",
+      "Event Coverage"
+    ],
+    "selectedWork": "Selected work",
+    "viewAll": "View all work",
+    "clientsKicker": "Trusted by",
+    "capKicker": "What we do",
+    "capTitle": "Six disciplines,\none crew.",
+    "capItems": [
+      {
+        "title": "Screen & Digital Billboards",
+        "body": "Indoor and outdoor LED. Supply, structure, mapping and commissioning."
+      },
+      {
+        "title": "Audio Installation",
+        "body": "Permanent sound for chapels, halls, lounges, retail, cinema, conference halls and poolside, tuned to the room."
+      },
+      {
+        "title": "Event Sound Production",
+        "body": "FOH, monitors and crew for services, concerts, launches and conferences."
+      },
+      {
+        "title": "Photo & Video",
+        "body": "Brand shoots and editorial coverage that hold up in print and on screen."
+      },
+      {
+        "title": "Podcast Production",
+        "body": "Recording, editing and full studio builds for sound and podcast rooms."
+      },
+      {
+        "title": "Event Coverage",
+        "body": "Photo and video teams documenting weddings, conferences and productions."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "The studio",
+    "titleBefore": "We bring your ",
+    "titleAccent": "vision",
+    "titleAfter": " to life",
+    "lede": "Sand Creative Limited is an audiovisual and creative company providing world-class quality to companies, brands and individual projects.",
+    "story1": "We started Sand Creative to close the gap between the people who install audiovisual systems and the people who create with them. Too often a venue ends up with great gear that sounds wrong, or a beautiful film shot on a site that was never wired properly.",
+    "story2": "So we do both. Permanent installations (LED screens, sound systems, studio builds) and the production work that runs on them: event sound, photography, video and podcasts. One team, one point of contact, one standard.",
+    "story3": "Our clients are brands, developers, schools, worship spaces and individuals across Africa and beyond.",
+    "statsCore": "Core disciplines",
+    "statsCrew": "Crew, end to end",
+    "statsBase": "Based & operating",
+    "statsProjects": "Projects delivered",
+    "howKicker": "How we work",
+    "howTitle": "A straight line from brief to handover.",
+    "steps": [
+      {
+        "title": "Listen & scope",
+        "body": "We walk the space or the brief, understand how it will be used, and write a clear scope and quotation with no vague line items."
+      },
+      {
+        "title": "Specify & design",
+        "body": "Equipment, structure, cabling and content are specified for the room and the budget, not the other way around."
+      },
+      {
+        "title": "Install & produce",
+        "body": "One crew handles delivery, rigging, wiring and finish, then tunes and tests on site before handover."
+      },
+      {
+        "title": "Support",
+        "body": "We stay reachable after handover for adjustments, training and the next phase of work."
+      }
+    ],
+    "ctaTitle": "Tell us what you're ",
+    "ctaAccent": "building.",
+    "enquiry": "Start a quick enquiry"
+  },
+  "contact": {
+    "eyebrow": "Reach out",
+    "titleBefore": "Let's bring your ",
+    "titleAccent": "vision",
+    "titleAfter": " to life",
+    "lede": "Have a project in mind? Send a few details and we'll get back to you within a business day.",
+    "callKicker": "Call",
+    "emailKicker": "Email",
+    "socialKicker": "Social",
+    "studioKicker": "Studio",
+    "hoursKicker": "Hours",
+    "address": "13, Adeyemi Crescent, Pearl Garden Estate, Sangotedo, Lagos, Nigeria.",
+    "hours": "Monday to Saturday, 9am to 6pm WAT"
+  },
+  "work": {
+    "eyebrow": "Selected projects",
+    "titleBefore": "The ",
+    "titleAccent": "work",
+    "titleAfter": "",
+    "lede": "A cross-section of installs, shoots and builds for worship spaces, brands, schools and private clients.",
+    "backToWork": "Work",
+    "categoryIntros": {
+      "photography": "Brand, product and editorial photography. Image libraries built to last.",
+      "sound-installations": "Permanent audio systems, designed for the room and tuned by ear. Worship spaces, auditoriums, lounges and retail floors.",
+      "event-coverage-sound": "Front-of-house, monitors and crew for services, concerts, launches and conferences.",
+      "event-coverage-photography": "Photo and video teams documenting weddings, conferences and live productions.",
+      "led-screens": "Indoor and outdoor LED: supply, rigging, structure, content mapping and commissioning.",
+      "studio-design": "Acoustic design and full builds for sound studios, podcast rooms and content spaces."
+    }
+  },
+  "promotions": {
+    "eyebrow": "Current offers",
+    "titleBefore": "What's ",
+    "titleAccent": "on",
+    "titleAfter": "",
+    "lede": "Time-boxed packages and seasonal offers. Terms are simple, ask us anything.",
+    "empty": "No promotions running right now.",
+    "emptyFollow": "Follow @sandcreativestudios or get in touch and we’ll tell you what’s coming up.",
+    "learnMore": "Learn more",
+    "enquire": "Enquire",
+    "endsPrefix": "Ends"
+  },
+  "project": {
+    "backKicker": "Back to",
+    "backLabel": "All work",
+    "nextKicker": "Next project",
+    "scopeTitle": "Scope of supply",
+    "clientLabel": "Client",
+    "locationLabel": "Location",
+    "yearLabel": "Year",
+    "servicesLabel": "Services",
+    "statusOngoing": "Ongoing",
+    "statusCompleted": "Completed",
+    "enquiry": "Start a quick enquiry"
+  },
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "service": "Service",
+    "selectService": "Select a service",
+    "message": "Tell us about the project",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "successKicker": "Message received",
+    "successText": "Thank you. We’ll reply within one business day.",
+    "services": [
+      "Photography",
+      "Sound Installations",
+      "Event Sound Coverage",
+      "Event Photo Coverage",
+      "LED Screen Installations",
+      "Studio Design & Installations",
+      "Something else"
+    ]
+  },
+  "enquiry": {
+    "kicker": "Quick enquiry",
+    "titleBefore": "Tell us about the ",
+    "titleAccent": "project",
+    "titleAfter": ".",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "service": "Service",
+    "selectService": "Select a service",
+    "planning": "What are you planning?",
+    "submit": "Send enquiry",
+    "sending": "Sending…",
+    "closeLabel": "Close enquiry form",
+    "closeAriaLabel": "Close",
+    "close": "Close",
+    "orEmail": "or email",
+    "successKicker": "Message received",
+    "successTitle": "Thank you. We’ll be in touch shortly.",
+    "successLede": "We usually reply within one business day. For anything urgent, call +234 903 294 2234.",
+    "services": [
+      "Photography",
+      "Sound Installations",
+      "Event Sound Coverage",
+      "Event Photo Coverage",
+      "LED Screen Installations",
+      "Studio Design & Installations",
+      "Something else"
+    ]
+  },
+  "footer": {
+    "headlineBefore": "Have a project ",
+    "headlineAccent": "in mind?",
+    "enquiry": "Start a quick enquiry",
+    "explore": "Explore",
+    "contact": "Contact",
+    "tagline": "Bringing your vision to life"
+  }
+}

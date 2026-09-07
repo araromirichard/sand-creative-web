@@ -1,0 +1,216 @@
+{
+  "nav": {
+    "work": "Réalisations",
+    "studio": "Studio",
+    "promotions": "Promotions",
+    "contact": "Contact",
+    "startProject": "Démarrer un projet",
+    "startEnquiry": "Faire une demande rapide",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skipToContent": "Aller au contenu",
+    "switchLight": "Passer en mode clair",
+    "switchDark": "Passer en mode sombre",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre"
+  },
+  "home": {
+    "kicker": "Société audiovisuelle et créative, Lagos Nigeria",
+    "titleBefore": "Nous donnons vie à votre ",
+    "titleAccent": "vision",
+    "titleAfter": ".",
+    "lede": "Des installations d'écrans grand format au son professionnel pour événements, en passant par la photographie et la production de podcasts. Nous concevons, construisons et gérons les systèmes qui font vivre des expériences inoubliables.",
+    "seeWork": "Voir nos réalisations",
+    "startProject": "Démarrer un projet",
+    "services": [
+      "Écrans & Panneaux Numériques",
+      "Installation Audio",
+      "Production Sonore Événementielle",
+      "Photo & Vidéo",
+      "Production Podcast",
+      "Couverture Événementielle"
+    ],
+    "selectedWork": "Réalisations sélectionnées",
+    "viewAll": "Voir toutes les réalisations",
+    "clientsKicker": "Ils nous font confiance",
+    "capKicker": "Ce que nous faisons",
+    "capTitle": "Six disciplines,\nune équipe.",
+    "capItems": [
+      {
+        "title": "Écrans & Panneaux Numériques",
+        "body": "LED intérieur et extérieur. Fourniture, structure, mapping et mise en service."
+      },
+      {
+        "title": "Installation Audio",
+        "body": "Son permanent pour chapelles, salles, lounges, commerces, cinémas, salles de conférence et espaces piscine, accordé à l'espace."
+      },
+      {
+        "title": "Production Sonore Événementielle",
+        "body": "FOH, retours et équipe pour services, concerts, lancements et conférences."
+      },
+      {
+        "title": "Photo & Vidéo",
+        "body": "Shootings de marque et couvertures éditoriales, adaptés à l'impression et au numérique."
+      },
+      {
+        "title": "Production Podcast",
+        "body": "Enregistrement, montage et construction complète de studios son et podcast."
+      },
+      {
+        "title": "Couverture Événementielle",
+        "body": "Équipes photo et vidéo pour mariages, conférences et productions live."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "Le studio",
+    "titleBefore": "Nous donnons vie à votre ",
+    "titleAccent": "vision",
+    "titleAfter": "",
+    "lede": "Sand Creative Limited est une société audiovisuelle et créative offrant une qualité de niveau mondial aux entreprises, marques et projets individuels.",
+    "story1": "Nous avons créé Sand Creative pour combler le fossé entre les installateurs de systèmes audiovisuels et les créateurs de contenu. Trop souvent, un lieu se retrouve avec d'excellents équipements mal configurés, ou un beau film tourné dans un espace mal câblé.",
+    "story2": "Alors nous faisons les deux. Des installations permanentes (écrans LED, systèmes son, studios) et la production qui tourne dessus : son événementiel, photographie, vidéo et podcasts. Une équipe, un interlocuteur, un standard.",
+    "story3": "Nos clients sont des marques, promoteurs, écoles, lieux de culte et particuliers à travers l'Afrique et au-delà.",
+    "statsCore": "Disciplines principales",
+    "statsCrew": "Équipe, de A à Z",
+    "statsBase": "Basé et opérationnel",
+    "statsProjects": "Projets livrés",
+    "howKicker": "Comment nous travaillons",
+    "howTitle": "Une ligne droite du brief à la livraison.",
+    "steps": [
+      {
+        "title": "Écouter & cadrer",
+        "body": "Nous visitons l'espace ou étudions le brief, comprenons l'usage prévu et rédigeons un cahier des charges et un devis clairs, sans lignes floues."
+      },
+      {
+        "title": "Spécifier & concevoir",
+        "body": "Équipements, structure, câblage et contenu sont spécifiés selon l'espace et le budget, pas l'inverse."
+      },
+      {
+        "title": "Installer & produire",
+        "body": "Une équipe gère la livraison, le gréage, le câblage et la finition, puis règle et teste sur site avant la remise."
+      },
+      {
+        "title": "Accompagner",
+        "body": "Nous restons disponibles après la remise pour les ajustements, la formation et la prochaine phase de travail."
+      }
+    ],
+    "ctaTitle": "Dites-nous ce que vous ",
+    "ctaAccent": "construisez.",
+    "enquiry": "Faire une demande rapide"
+  },
+  "contact": {
+    "eyebrow": "Contactez-nous",
+    "titleBefore": "Donnons vie à votre ",
+    "titleAccent": "vision",
+    "titleAfter": " ensemble",
+    "lede": "Vous avez un projet en tête ? Envoyez-nous quelques détails et nous vous répondrons dans un jour ouvrable.",
+    "callKicker": "Téléphone",
+    "emailKicker": "Email",
+    "socialKicker": "Réseaux sociaux",
+    "studioKicker": "Studio",
+    "hoursKicker": "Horaires",
+    "address": "13, Adeyemi Crescent, Pearl Garden Estate, Sangotedo, Lagos, Nigeria.",
+    "hours": "Lundi au samedi, 9h à 18h WAT"
+  },
+  "work": {
+    "eyebrow": "Projets sélectionnés",
+    "titleBefore": "Nos ",
+    "titleAccent": "réalisations",
+    "titleAfter": "",
+    "lede": "Une sélection d'installations, tournages et constructions pour des lieux de culte, marques, écoles et clients privés.",
+    "backToWork": "Réalisations",
+    "categoryIntros": {
+      "photography": "Photographie de marque, produit et éditoriale. Des bibliothèques d'images durables.",
+      "sound-installations": "Systèmes audio permanents, conçus pour l'espace et accordés à l'oreille. Lieux de culte, auditoriums, lounges et commerces.",
+      "event-coverage-sound": "Façade, retours et équipe pour services, concerts, lancements et conférences.",
+      "event-coverage-photography": "Équipes photo et vidéo pour mariages, conférences et productions live.",
+      "led-screens": "LED intérieur et extérieur : fourniture, gréage, structure, mapping de contenu et mise en service.",
+      "studio-design": "Conception acoustique et construction complète pour studios son, salles podcast et espaces de création."
+    }
+  },
+  "promotions": {
+    "eyebrow": "Offres actuelles",
+    "titleBefore": "Ce qui est ",
+    "titleAccent": "disponible",
+    "titleAfter": "",
+    "lede": "Forfaits limités dans le temps et offres saisonnières. Les conditions sont simples, posez-nous vos questions.",
+    "empty": "Aucune promotion en cours pour le moment.",
+    "emptyFollow": "Suivez @sandcreativestudios ou contactez-nous pour ne rien manquer.",
+    "learnMore": "En savoir plus",
+    "enquire": "Demander",
+    "endsPrefix": "Se termine le"
+  },
+  "project": {
+    "backKicker": "Retour à",
+    "backLabel": "Toutes les réalisations",
+    "nextKicker": "Projet suivant",
+    "scopeTitle": "Périmètre de la prestation",
+    "clientLabel": "Client",
+    "locationLabel": "Lieu",
+    "yearLabel": "Année",
+    "servicesLabel": "Services",
+    "statusOngoing": "En cours",
+    "statusCompleted": "Terminé",
+    "enquiry": "Faire une demande rapide"
+  },
+  "form": {
+    "name": "Nom",
+    "email": "Email",
+    "phone": "Téléphone (optionnel)",
+    "service": "Service",
+    "selectService": "Sélectionner un service",
+    "message": "Parlez-nous de votre projet",
+    "submit": "Envoyer le message",
+    "sending": "Envoi en cours…",
+    "successKicker": "Message reçu",
+    "successText": "Merci. Nous vous répondrons dans un jour ouvrable.",
+    "services": [
+      "Photographie",
+      "Installations Sonores",
+      "Couverture Son Événementielle",
+      "Couverture Photo Événementielle",
+      "Installations Écrans LED",
+      "Conception & Installation de Studio",
+      "Autre"
+    ]
+  },
+  "enquiry": {
+    "kicker": "Demande rapide",
+    "titleBefore": "Parlez-nous de votre ",
+    "titleAccent": "projet",
+    "titleAfter": ".",
+    "name": "Nom",
+    "email": "Email",
+    "phone": "Téléphone (optionnel)",
+    "service": "Service",
+    "selectService": "Sélectionner un service",
+    "planning": "Qu'est-ce que vous planifiez ?",
+    "submit": "Envoyer la demande",
+    "sending": "Envoi en cours…",
+    "closeLabel": "Fermer le formulaire",
+    "closeAriaLabel": "Fermer",
+    "close": "Fermer",
+    "orEmail": "ou par email",
+    "successKicker": "Message reçu",
+    "successTitle": "Merci. Nous vous contacterons bientôt.",
+    "successLede": "Nous répondons généralement dans un jour ouvrable. Pour les urgences, appelez le +234 903 294 2234.",
+    "services": [
+      "Photographie",
+      "Installations Sonores",
+      "Couverture Son Événementielle",
+      "Couverture Photo Événementielle",
+      "Installations Écrans LED",
+      "Conception & Installation de Studio",
+      "Autre"
+    ]
+  },
+  "footer": {
+    "headlineBefore": "Vous avez un projet ",
+    "headlineAccent": "en tête ?",
+    "enquiry": "Faire une demande rapide",
+    "explore": "Explorer",
+    "contact": "Contact",
+    "tagline": "Donnons vie à votre vision"
+  }
+}

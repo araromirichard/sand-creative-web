@@ -1,0 +1,104 @@
+@use "../../styles/theme" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    @include below($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    span {
+      @include kicker;
+      font-size: 0.6rem;
+    }
+
+    input,
+    select,
+    textarea {
+      font: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 2px;
+      transition: border-color 0.3s var(--ease-out);
+
+      &:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236c665c' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+    }
+  }
+
+  &__error {
+    color: #b23a3a;
+    font-size: 0.85rem;
+  }
+
+  &__submit {
+    align-self: flex-start;
+    margin-top: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 32px;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: background 0.3s var(--ease-out);
+
+    &:hover:not(:disabled) {
+      background: var(--accent);
+    }
+    &:disabled {
+      opacity: 0.55;
+      cursor: progress;
+    }
+  }
+
+  &__done {
+    padding: 32px 0;
+
+    .kicker {
+      color: var(--accent);
+    }
+  }
+
+  &__doneText {
+    font-size: 1.6rem;
+    margin-top: 12px;
+  }
+}

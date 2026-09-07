@@ -1,0 +1,58 @@
+// Shared SCSS helpers. Runtime design tokens live as CSS custom properties
+// in app/globals.scss (:root). This file only holds build-time helpers.
+
+$bp-sm: 560px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+@mixin below($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin from($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin reduce-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin kicker {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+// Editorial link underline that grows from the left on hover.
+@mixin underline-link($color: var(--ink), $hover: var(--accent)) {
+  position: relative;
+  color: $color;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-out);
+  }
+  &:hover {
+    color: $hover;
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}

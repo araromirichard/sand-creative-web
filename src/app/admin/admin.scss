@@ -1,0 +1,43 @@
+/* Back office shell — utilitarian, tighter than the marketing site,
+   same type system. Own token layer so it's independent of the public theme. */
+
+.admin {
+  --a-bg: #f4f2ec;
+  --a-surface: #ffffff;
+  --a-ink: #1b1a17;
+  --a-muted: #6b6660;
+  --a-line: #e4e0d5;
+  --a-accent: #1b3aff;
+  --a-accent-press: #0a22c8;
+  --a-danger: #b23a3a;
+  --a-ok: #2f7a3f;
+  --a-warn: #9a6b15;
+  --a-sidebar: #14213a;
+
+  min-height: 100vh;
+  background: var(--a-bg);
+  color: var(--a-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin * {
+  box-sizing: border-box;
+}
+
+.admin a {
+  color: var(--a-accent);
+  text-decoration: none;
+}
+.admin a:hover {
+  text-decoration: underline;
+}
+
+.admin h1,
+.admin h2,
+.admin h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  margin: 0;
+}

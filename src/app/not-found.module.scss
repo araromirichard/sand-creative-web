@@ -1,0 +1,36 @@
+@use "../styles/theme" as *;
+
+.nf {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(80px, 14vw, 180px);
+
+  &__title {
+    font-size: var(--step-4);
+    margin: 20px 0 16px;
+  }
+
+  &__lede {
+    color: var(--ink-soft);
+    max-width: 42ch;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 32px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+
+  &__help {
+    margin-top: 28px;
+    font-size: 0.85rem;
+    color: var(--muted);
+
+    a {
+      @include underline-link($color: var(--accent));
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@use "../../styles/theme" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 44px);
+  padding-top: clamp(40px, 6vw, 72px);
+
+  &__cell {
+    grid-column: span var(--span, 4);
+
+    @include below($bp-lg) {
+      grid-column: span 6;
+    }
+    @include below($bp-sm) {
+      grid-column: span 12 !important;
+      margin-top: 0 !important;
+    }
+  }
+
+  &__empty {
+    padding-top: 60px;
+    color: var(--muted);
+    font-family: var(--font-serif-text);
+    font-size: 1.1rem;
+  }
+}

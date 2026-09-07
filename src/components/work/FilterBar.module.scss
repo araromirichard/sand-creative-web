@@ -1,0 +1,44 @@
+@use "../../styles/theme" as *;
+
+.filter {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding-block: 0;
+  border-block: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__chip {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 14px 28px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border-bottom: 2px solid transparent;
+    border-top: 2px solid transparent;
+    transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &--on {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+  }
+}

@@ -1,0 +1,19 @@
+@use "../../styles/theme" as *;
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), background 0.25s var(--ease-out);
+  flex-shrink: 0;
+
+  &:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+}

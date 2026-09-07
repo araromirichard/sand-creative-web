@@ -1,0 +1,123 @@
+@use "../../styles/theme" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+  border-bottom: 1px solid transparent;
+
+  &--solid {
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom-color: var(--line);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 22px;
+  }
+
+  &__brand {
+    color: var(--ink);
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+
+    @include below($bp-lg) {
+      display: none;
+    }
+  }
+
+  &__link {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink);
+    position: relative;
+    padding-bottom: 3px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 1px;
+      width: 100%;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    &:hover::after,
+    &--active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    &--active {
+      color: var(--accent);
+    }
+  }
+
+  &__burger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+
+    @include below($bp-lg) {
+      display: flex;
+    }
+
+    span {
+      width: 26px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform 0.35s var(--ease-out), opacity 0.2s;
+
+      &[data-open="true"]:first-child {
+        transform: translateY(3.75px) rotate(45deg);
+      }
+      &[data-open="true"]:last-child {
+        transform: translateY(-3.75px) rotate(-45deg);
+      }
+    }
+  }
+
+  &__sheet {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 18px var(--gutter) 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    animation: sheet 0.4s var(--ease-out);
+  }
+
+  &__sheetLink {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  &__sheetCta {
+    margin-top: 22px;
+  }
+}
+
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

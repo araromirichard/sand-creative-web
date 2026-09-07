@@ -1,0 +1,128 @@
+@use "../../styles/theme" as *;
+
+.about {
+  &__story {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr;
+    gap: clamp(32px, 6vw, 80px);
+    padding-top: clamp(40px, 6vw, 80px);
+    align-items: start;
+
+    @include below($bp-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__storyMedia {
+    @include from($bp-md) {
+      position: sticky;
+      top: 110px;
+    }
+  }
+
+  &__storyText {
+    font-size: clamp(1.05rem, 0.95rem + 0.7vw, 1.35rem);
+    line-height: 1.6;
+    color: var(--ink-soft);
+
+    p {
+      margin-bottom: 22px;
+    }
+    p:first-child {
+      font-family: var(--font-serif-text);
+      color: var(--ink);
+    }
+  }
+
+  &__stats {
+    border-block: 1px solid var(--line);
+    margin-top: clamp(56px, 9vw, 120px);
+  }
+
+  &__statsRow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-block: clamp(36px, 5vw, 60px);
+
+    @include below($bp-sm) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 16px;
+    }
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__statValue {
+    font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem);
+    line-height: 1;
+  }
+
+  &__statLabel {
+    @include kicker;
+    font-size: 0.62rem;
+  }
+
+  &__how {
+    padding-top: clamp(52px, 7vw, 100px);
+  }
+
+  &__howHead {
+    .kicker {
+      display: block;
+      margin-bottom: 16px;
+    }
+  }
+
+  &__howTitle {
+    font-size: var(--step-3);
+    max-width: 18ch;
+  }
+
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px 56px;
+    margin-top: 40px;
+
+    @include below($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__step {
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  &__stepNum {
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+
+  &__stepTitle {
+    font-size: 1.5rem;
+    margin: 8px 0 6px;
+  }
+
+  &__stepBody {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  &__cta {
+    padding-top: clamp(52px, 7vw, 100px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  &__ctaTitle {
+    font-size: var(--step-4);
+  }
+}

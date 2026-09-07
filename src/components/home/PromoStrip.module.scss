@@ -1,0 +1,66 @@
+@use "../../styles/theme" as *;
+
+.promo {
+  background: var(--deep);
+  color: #edebe3;
+  margin-top: clamp(56px, 8vw, 108px);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-block: 26px;
+
+    @include below($bp-md) {
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  }
+
+  &__lead {
+    flex-shrink: 0;
+  }
+
+  &__stream {
+    flex: 1;
+    min-width: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 16px;
+    padding-right: 16px;
+    color: #fff;
+
+    &:hover .promo__title {
+      color: #8fb0ff;
+    }
+  }
+
+  &__badge {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--deep);
+    background: #8fb0ff;
+    padding: 3px 8px;
+  }
+
+  &__title {
+    font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem);
+    white-space: nowrap;
+    transition: color 0.3s var(--ease-out);
+  }
+
+  &__sep {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  &__cta {
+    flex-shrink: 0;
+  }
+}

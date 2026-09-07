@@ -1,0 +1,96 @@
+@use "../../styles/theme" as *;
+
+.tile {
+  position: relative;
+  display: block;
+  color: var(--ink);
+  overflow: hidden;
+
+  &__imageWrap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  // Dark overlay that lifts on hover
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(12, 19, 48, 0.72) 0%, rgba(12, 19, 48, 0.18) 55%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(16px, 2.5vw, 28px);
+  }
+
+  &__overlayTitle {
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.1;
+    transform: translateY(8px);
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  &__overlayCat {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 8px;
+    transform: translateY(8px);
+    transition: transform 0.4s var(--ease-out) 0.04s;
+  }
+
+  &__meta {
+    margin-top: 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__title {
+    font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem);
+    transition: color 0.3s var(--ease-out);
+    line-height: 1.15;
+  }
+
+  &__sub {
+    color: var(--muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__flag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 5px 9px;
+    z-index: 2;
+  }
+
+  &:hover &__overlay {
+    opacity: 1;
+  }
+
+  &:hover &__overlayTitle,
+  &:hover &__overlayCat {
+    transform: translateY(0);
+  }
+
+  &:hover &__title {
+    color: var(--accent);
+  }
+}

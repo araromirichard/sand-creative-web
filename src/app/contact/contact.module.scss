@@ -1,0 +1,46 @@
+@use "../../styles/theme" as *;
+
+.contact {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(40px, 8vw, 100px);
+  padding-top: clamp(32px, 5vw, 56px);
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    @include from($bp-md) {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(24px, 4vw, 56px);
+    }
+  }
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.95rem;
+
+    .kicker {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: var(--ink);
+      width: fit-content;
+      @include underline-link;
+    }
+
+    p {
+      color: var(--ink-soft);
+      max-width: 32ch;
+    }
+  }
+}

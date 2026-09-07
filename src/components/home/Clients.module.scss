@@ -1,0 +1,22 @@
+@use "../../styles/theme" as *;
+
+.clients {
+  padding-top: clamp(52px, 7vw, 100px);
+  text-align: center;
+
+  .kicker {
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  &__line {
+    font-size: clamp(1.6rem, 1rem + 3vw, 2.4rem);
+    color: #413d36;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  &__dot {
+    color: var(--muted);
+  }
+}

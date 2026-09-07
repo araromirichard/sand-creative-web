@@ -1,0 +1,35 @@
+.reveal {
+  &__word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0.14em 0.05em;
+    margin: -0.14em -0.05em;
+  }
+
+  &__inner {
+    display: inline-block;
+    transform: translateY(115%);
+    animation: text-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    &--accent {
+      color: var(--accent);
+    }
+  }
+}
+
+@keyframes text-rise {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal__inner {
+    animation: none;
+    transform: none;
+  }
+}
