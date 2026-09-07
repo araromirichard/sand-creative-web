@@ -14,6 +14,7 @@ type FetchOpts = { revalidate?: number; tags?: string[] };
 async function get<T>(path: string, opts: FetchOpts = {}): Promise<T> {
   const res = await fetch(`${BASE}/api${path}`, {
     headers: { accept: "application/json" },
+    signal: AbortSignal.timeout(5_000),
     next: { revalidate: opts.revalidate ?? 60, tags: opts.tags },
   });
   if (!res.ok) {
