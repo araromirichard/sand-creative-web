@@ -5,7 +5,7 @@ import { PromoStrip } from "@/components/home/PromoStrip";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { api } from "@/lib/api";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [featured, promotions, clients] = await Promise.all([
