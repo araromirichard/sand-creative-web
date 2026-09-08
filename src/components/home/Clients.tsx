@@ -5,8 +5,11 @@ import styles from "./Clients.module.scss";
 
 export async function Clients({ clients }: { clients: ClientLogo[] }) {
   const t = await getTranslations("home");
-  const baseNames = clients.length > 0 ? clients.map((c) => c.name) : ["LandWey", "Isimi Lagos"];
-  const names = [...baseNames, "Christian Empowerment Center, Ghana", "CGMi Living Springs, Lagos"];
+  const seen = new Set<string>();
+  const unique = (clients.length > 0 ? clients : [{ name: "LandWey" }, { name: "Isimi Lagos" }] as ClientLogo[])
+    .filter((c) => { if (seen.has(c.name)) return false; seen.add(c.name); return true; });
+  const extras = ["Christian Empowerment Center, Ghana", "CGMi Living Springs, Lagos"].filter((n) => !seen.has(n));
+  const names = [...unique.map((c) => c.name), ...extras];
 
   return (
     <section className={`shell ${styles.clients}`} aria-label="Selected clients">

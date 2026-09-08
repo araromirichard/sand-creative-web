@@ -65,6 +65,35 @@ export const adminApi = {
   del: <T,>(path: string) => request<T>("DELETE", path),
 };
 
+interface CloudinaryResult {
+  secure_url: string;
+  public_id: string;
+}
+
+export async function uploadToCloudinary(
+  file: File,
+  folder: "projects" | "promotions" | "clients" | "invoices" | "misc" = "projects",
+): Promise<CloudinaryResult> {
+  const sign = await request<{
+    data: { timestamp: number; signature: string; apiKey: string; cloudName: string; folder: string; uploadUrl: string };
+  }>("POST", "/admin/media/sign", { body: { folder } });
+  const { timestamp, signature, apiKey, cloudName, folder: signedFolder, uploadUrl } = sign.data;
+
+  const form = new FormData();
+  form.append("file", file);
+  form.append("timestamp", String(timestamp));
+  form.append("signature", signature);
+  form.append("api_key", apiKey);
+  form.append("folder", signedFolder);
+
+  const res = await fetch(uploadUrl, { method: "POST", body: form });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "upload failed");
+    throw new Error(`Cloudinary upload failed: ${text.slice(0, 200)}`);
+  }
+  return (await res.json()) as CloudinaryResult;
+}
+
 export interface Envelope<T> {
   data: T;
 }

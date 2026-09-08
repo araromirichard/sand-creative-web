@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { EnquiryButton } from "@/components/site/EnquiryModal";
 import { Media } from "@/components/site/Media";
 import { PageIntro } from "@/components/site/PageIntro";
+import { api } from "@/lib/api";
 import styles from "./about.module.scss";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,11 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const t = await getTranslations("about");
 
+  const { meta } = await api.projects({ pageSize: 1 });
+  const projectCount = meta.total > 0 ? `${meta.total}+` : "20+";
+
   const STATS = [
     { value: "6", label: t("statsCore") },
     { value: "1", label: t("statsCrew") },
     { value: "Lagos", label: t("statsBase") },
-    { value: "[N]+", label: t("statsProjects") },
+    { value: projectCount, label: t("statsProjects") },
   ];
 
   const steps = t.raw("steps") as { title: string; body: string }[];

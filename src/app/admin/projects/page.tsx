@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Drawer } from "@/components/admin/Drawer";
 import list from "@/components/admin/list.module.scss";
 import { Button, Field, Input, PageHead, Select, Tag, Textarea } from "@/components/admin/ui";
-import { adminApi, type ListEnvelope } from "@/lib/admin-api";
+import { adminApi, uploadToCloudinary, type ListEnvelope } from "@/lib/admin-api";
 
 const CATEGORIES = [
   ["PHOTOGRAPHY", "Photography"],
@@ -27,6 +27,9 @@ interface Project {
   summary: string | null;
   body: string | null;
   coverImageUrl: string | null;
+  coverImagePublicId: string | null;
+  invoiceUrl: string | null;
+  invoicePublicId: string | null;
   status: "ONGOING" | "COMPLETED";
   publishStatus: "DRAFT" | "PUBLISHED";
   featured: boolean;
@@ -54,6 +57,10 @@ export default function ProjectsPage() {
   const [draft, setDraft] = useState<(Draft & { _services?: string; _scope?: string }) | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [uploadingCover, setUploadingCover] = useState(false);
+  const [uploadingInvoice, setUploadingInvoice] = useState(false);
+  const coverInputRef = useRef<HTMLInputElement>(null);
+  const invoiceInputRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -70,6 +77,30 @@ export default function ProjectsPage() {
     setDraft({ ...p, _services: p.servicesUsed.join("\n"), _scope: p.scopeItems.join("\n") });
   }
 
+  async function handleCoverUpload(file: File) {
+    setUploadingCover(true);
+    try {
+      const { secure_url, public_id } = await uploadToCloudinary(file, "projects");
+      setDraft((d) => d ? { ...d, coverImageUrl: secure_url, coverImagePublicId: public_id } : d);
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setUploadingCover(false);
+    }
+  }
+
+  async function handleInvoiceUpload(file: File) {
+    setUploadingInvoice(true);
+    try {
+      const { secure_url, public_id } = await uploadToCloudinary(file, "invoices");
+      setDraft((d) => d ? { ...d, invoiceUrl: secure_url, invoicePublicId: public_id } : d);
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setUploadingInvoice(false);
+    }
+  }
+
   async function save() {
     if (!draft?.title) return;
     setBusy(true);
@@ -84,6 +115,9 @@ export default function ProjectsPage() {
       summary: draft.summary || undefined,
       body: draft.body || undefined,
       coverImageUrl: draft.coverImageUrl || undefined,
+      coverImagePublicId: draft.coverImagePublicId || undefined,
+      invoiceUrl: draft.invoiceUrl || undefined,
+      invoicePublicId: draft.invoicePublicId || undefined,
       status: draft.status,
       publishStatus: draft.publishStatus,
       featured: draft.featured ?? false,
@@ -227,11 +261,72 @@ export default function ProjectsPage() {
                 />
               </Field>
             </div>
-            <Field label="Cover image URL" hint="Full URL or a /public path">
+            <Field label="Cover image">
+              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => coverInputRef.current?.click()}
+                  loading={uploadingCover}
+                  disabled={uploadingCover}
+                >
+                  {uploadingCover ? "Uploading…" : "Upload image"}
+                </Button>
+                {draft.coverImageUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={draft.coverImageUrl}
+                    alt="Cover preview"
+                    style={{ height: 36, width: 54, objectFit: "cover", borderRadius: 6, border: "1px solid var(--a-line)" }}
+                  />
+                )}
+                <input
+                  ref={coverInputRef}
+                  type="file"
+                  accept="image/*"
+                  style={{ display: "none" }}
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleCoverUpload(f); e.target.value = ""; }}
+                />
+              </div>
               <Input
+                placeholder="…or paste a URL"
                 value={draft.coverImageUrl ?? ""}
-                onChange={(e) => setDraft({ ...draft, coverImageUrl: e.target.value })}
+                onChange={(e) => setDraft({ ...draft, coverImageUrl: e.target.value, coverImagePublicId: "" })}
               />
+            </Field>
+            <Field label="Invoice PDF">
+              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => invoiceInputRef.current?.click()}
+                  loading={uploadingInvoice}
+                  disabled={uploadingInvoice}
+                >
+                  {uploadingInvoice ? "Uploading…" : "Upload PDF"}
+                </Button>
+                {draft.invoiceUrl && (
+                  <>
+                    <a href={draft.invoiceUrl} target="_blank" rel="noreferrer" style={{ fontSize: 12.5, color: "var(--a-accent)" }}>
+                      View PDF
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setDraft({ ...draft, invoiceUrl: "", invoicePublicId: "" })}
+                      style={{ fontSize: 12, color: "var(--a-danger)", background: "none", border: 0, cursor: "pointer", padding: 0 }}
+                    >
+                      Remove
+                    </button>
+                  </>
+                )}
+                <input
+                  ref={invoiceInputRef}
+                  type="file"
+                  accept="application/pdf"
+                  style={{ display: "none" }}
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleInvoiceUpload(f); e.target.value = ""; }}
+                />
+              </div>
             </Field>
             <Field label="Summary" hint="One line, shown on cards and index rows">
               <Input value={draft.summary ?? ""} onChange={(e) => setDraft({ ...draft, summary: e.target.value })} />

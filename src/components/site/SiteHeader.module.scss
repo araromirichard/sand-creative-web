@@ -113,6 +113,14 @@
   &__sheetCta {
     margin-top: 22px;
   }
+
+  &__sheetSwitchers {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+  }
 }
 
 @keyframes sheet {

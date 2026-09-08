@@ -75,8 +75,10 @@ export function SiteHeader() {
           ))}
           <div className={styles.header__sheetCta}>
             <EnquiryButton variant="line">{t("startEnquiry")}</EnquiryButton>
-            <LocaleSwitcher />
-            <ThemeToggle />
+            <div className={styles.header__sheetSwitchers}>
+              <LocaleSwitcher />
+              <ThemeToggle />
+            </div>
           </div>
         </div>
       )}
