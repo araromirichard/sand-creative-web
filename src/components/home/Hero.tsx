@@ -1,22 +1,16 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
 import { EnquiryButton } from "@/components/site/EnquiryModal";
 import { Marquee } from "@/components/site/Marquee";
-import { Media } from "@/components/site/Media";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Cta } from "@/components/ui/Cta";
 import { HeroPlexus } from "./HeroPlexus";
+import { HeroCarousel } from "./HeroCarousel";
 import styles from "./Hero.module.scss";
 
-export function Hero({ coverImage }: { coverImage?: string | null }) {
+export function Hero({ coverImage: _coverImage }: { coverImage?: string | null }) {
   const t = useTranslations("home");
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduced ? "0%" : "14%"]);
 
   const services = t.raw("services") as string[];
   const titleSegments = [
@@ -26,7 +20,7 @@ export function Hero({ coverImage }: { coverImage?: string | null }) {
   ];
 
   return (
-    <section className={styles.hero} ref={ref}>
+    <section className={styles.hero}>
       <HeroPlexus />
 
       <div className={`shell ${styles.hero__content}`}>
@@ -41,16 +35,7 @@ export function Hero({ coverImage }: { coverImage?: string | null }) {
 
         <div className={styles.hero__lower}>
           <div className={styles.hero__media}>
-            <motion.div className={styles.hero__parallax} style={{ y }}>
-              <Media
-                src={coverImage}
-                alt="Sand Creative audio and screen installation at Isimi Chapel, Lagos"
-                label="Isimi Chapel, Lagos"
-                sizes="(max-width: 1024px) 100vw, 65vw"
-                priority
-                stretch
-              />
-            </motion.div>
+            <HeroCarousel />
           </div>
 
           <div className={styles.hero__aside}>

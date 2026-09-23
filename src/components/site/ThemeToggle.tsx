@@ -16,11 +16,23 @@ export function ThemeToggle() {
     const next = !dark;
     setDark(next);
     const theme = next ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem("sand-theme", theme);
-    } catch {
-      /* storage unavailable */
+    const html = document.documentElement;
+
+    const apply = () => {
+      html.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem("sand-theme", theme);
+      } catch {
+        /* storage unavailable */
+      }
+    };
+
+    if (typeof document !== "undefined" && "startViewTransition" in document) {
+      (document as Document & { startViewTransition: (cb: () => void) => void }).startViewTransition(apply);
+    } else {
+      html.classList.add("theme-transitioning");
+      apply();
+      setTimeout(() => html.classList.remove("theme-transitioning"), 2000);
     }
   };
 
