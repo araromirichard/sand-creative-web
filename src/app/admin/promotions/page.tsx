@@ -11,6 +11,7 @@ interface Promotion {
   title: string;
   description: string | null;
   imageUrl: string | null;
+  imagePublicId: string | null;
   badge: string | null;
   ctaLabel: string | null;
   ctaUrl: string | null;
@@ -49,8 +50,8 @@ export default function PromotionsPage() {
   async function handleFlyerUpload(file: File) {
     setUploadingFlyer(true);
     try {
-      const { secure_url } = await uploadToCloudinary(file, "promotions");
-      setDraft((d) => d ? { ...d, imageUrl: secure_url } : d);
+      const { secure_url, public_id } = await uploadToCloudinary(file, "promotions");
+      setDraft((d) => d ? { ...d, imageUrl: secure_url, imagePublicId: public_id } : d);
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -66,6 +67,7 @@ export default function PromotionsPage() {
       title: draft.title,
       description: draft.description || undefined,
       imageUrl: draft.imageUrl || undefined,
+      imagePublicId: draft.imagePublicId || undefined,
       badge: draft.badge || undefined,
       ctaLabel: draft.ctaLabel || undefined,
       ctaUrl: draft.ctaUrl || undefined,
