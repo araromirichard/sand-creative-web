@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Reveal } from "@/components/motion/Reveal";
+import { AboutBanner } from "@/components/site/AboutBanner";
 import { EnquiryButton } from "@/components/site/EnquiryModal";
-import { Media } from "@/components/site/Media";
 import { PageIntro } from "@/components/site/PageIntro";
 import { api } from "@/lib/api";
 import styles from "./about.module.scss";
@@ -41,13 +41,7 @@ export default async function AboutPage() {
 
       <section className={`shell ${styles.about__story}`}>
         <Reveal className={styles.about__storyMedia}>
-          <Media
-            src={null}
-            alt="Sand Creative crew on site"
-            label="Studio"
-            ratio="4 / 5"
-            sizes="(max-width: 900px) 100vw, 40vw"
-          />
+          <AboutBanner />
         </Reveal>
         <div className={styles.about__storyText}>
           <Reveal as="p">{t("story1")}</Reveal>
