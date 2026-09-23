@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Drawer } from "@/components/admin/Drawer";
 import list from "@/components/admin/list.module.scss";
 import { Button, Field, Input, PageHead, Select, Tag, Textarea } from "@/components/admin/ui";
-import { adminApi, type Envelope } from "@/lib/admin-api";
+import { adminApi, uploadToCloudinary, type Envelope } from "@/lib/admin-api";
 
 interface Promotion {
   id: string;
@@ -32,6 +32,8 @@ export default function PromotionsPage() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [uploadingFlyer, setUploadingFlyer] = useState(false);
+  const flyerInputRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -43,6 +45,18 @@ export default function PromotionsPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  async function handleFlyerUpload(file: File) {
+    setUploadingFlyer(true);
+    try {
+      const { secure_url } = await uploadToCloudinary(file, "promotions");
+      setDraft((d) => d ? { ...d, imageUrl: secure_url } : d);
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setUploadingFlyer(false);
+    }
+  }
 
   async function save() {
     if (!draft?.title) return;
@@ -171,8 +185,38 @@ export default function PromotionsPage() {
                 />
               </Field>
             </div>
-            <Field label="Image URL" hint="Full URL (Cloudinary) or a /public path like /brand/promo-led-screen.jpg">
-              <Input value={draft.imageUrl ?? ""} onChange={(e) => setDraft({ ...draft, imageUrl: e.target.value })} />
+            <Field label="Promo flyer">
+              <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 6 }}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => flyerInputRef.current?.click()}
+                  loading={uploadingFlyer}
+                  disabled={uploadingFlyer}
+                >
+                  {uploadingFlyer ? "Uploading…" : "Upload flyer"}
+                </Button>
+                {draft.imageUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={draft.imageUrl}
+                    alt="Flyer preview"
+                    style={{ height: 36, width: 54, objectFit: "cover", borderRadius: 6, border: "1px solid var(--a-line)" }}
+                  />
+                )}
+                <input
+                  ref={flyerInputRef}
+                  type="file"
+                  accept="image/*"
+                  style={{ display: "none" }}
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFlyerUpload(f); e.target.value = ""; }}
+                />
+              </div>
+              <Input
+                placeholder="…or paste a URL"
+                value={draft.imageUrl ?? ""}
+                onChange={(e) => setDraft({ ...draft, imageUrl: e.target.value })}
+              />
             </Field>
             <div className={list.formRow2}>
               <Field label="CTA label">
