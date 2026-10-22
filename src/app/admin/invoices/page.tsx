@@ -16,6 +16,8 @@ interface Invoice {
   id: string;
   number: string;
   status: "DRAFT" | "SENT" | "PARTIALLY_PAID" | "PAID" | "OVERDUE" | "VOID";
+  quotationId: string | null;
+  quotationNumber: string | null;
   clientName: string;
   clientEmail: string | null;
   clientPhone: string | null;
@@ -29,6 +31,12 @@ interface Invoice {
   notes: string | null;
   items: Item[];
 }
+interface QuotationOption {
+  id: string;
+  number: string;
+  clientName: string;
+  subject: string;
+}
 type Draft = Partial<Invoice> & { items: Item[] };
 
 const naira = (v: string | number) => `₦${Number(v || 0).toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
@@ -40,8 +48,17 @@ const emptyDraft = (): Draft => ({
   subject: "",
   vatRate: "7.5",
   issueDate: di(new Date().toISOString()),
+  quotationId: null,
+  quotationNumber: null,
   items: [{ description: "", qty: 1, unitCost: 0 }],
 });
+
+function paymentLabel(amountPaid: string | number | undefined, total: number) {
+  const paid = Number(amountPaid || 0);
+  if (paid <= 0) return { label: "Pending", tone: "neutral" as const };
+  if (paid < total - 0.005) return { label: "Partial Payment", tone: "info" as const };
+  return { label: "Paid", tone: "ok" as const };
+}
 
 function InvoicesInner() {
   const params = useSearchParams();
@@ -51,6 +68,7 @@ function InvoicesInner() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [quotationOptions, setQuotationOptions] = useState<QuotationOption[]>([]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -61,6 +79,14 @@ function InvoicesInner() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // Load quotation options once on mount for the picker
+  useEffect(() => {
+    adminApi
+      .get<ListEnvelope<QuotationOption>>("/admin/quotations", { pageSize: 100 })
+      .then((r) => setQuotationOptions(r.data))
+      .catch(() => {});
+  }, []);
 
   const openId = params.get("open");
   useEffect(() => {
@@ -95,6 +121,7 @@ function InvoicesInner() {
     const payload = {
       number: draft.number || undefined,
       status: draft.status || undefined,
+      quotationId: draft.quotationId ?? null,
       clientName: draft.clientName,
       clientEmail: draft.clientEmail || undefined,
       clientPhone: draft.clientPhone || undefined,
@@ -142,6 +169,8 @@ function InvoicesInner() {
     void load();
   }
 
+  const pmtStatus = draft ? paymentLabel(draft.amountPaid, totals.total) : null;
+
   return (
     <>
       <PageHead title="Invoices" actions={<Button onClick={() => setDraft(emptyDraft())}>New invoice</Button>} />
@@ -188,6 +217,7 @@ function InvoicesInner() {
                   <td>
                     <span className={list.strong}>{inv.clientName}</span>
                     <div className={list.muted}>{inv.subject}</div>
+                    {inv.quotationNumber && <div className={list.muted}>Quotation: {inv.quotationNumber}</div>}
                   </td>
                   <td className={list.num}>{naira(inv.total)}</td>
                   <td className={list.num}>{naira(inv.amountPaid)}</td>
@@ -234,6 +264,31 @@ function InvoicesInner() {
       >
         {draft && (
           <div className={list.formGrid}>
+            {/* Payment status indicator — only shown for saved invoices */}
+            {draft.id && pmtStatus && (
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--a-muted)" }}>
+                  Payment status
+                </span>
+                <Tag tone={pmtStatus.tone}>{pmtStatus.label}</Tag>
+              </div>
+            )}
+
+            {/* Linked quotation picker */}
+            <Field label="Linked quotation" hint="Optional — tag this invoice to a quotation">
+              <Select
+                value={draft.quotationId ?? ""}
+                onChange={(e) => setDraft({ ...draft, quotationId: e.target.value || null })}
+              >
+                <option value="">— none —</option>
+                {quotationOptions.map((q) => (
+                  <option key={q.id} value={q.id}>
+                    {q.number} · {q.clientName} — {q.subject}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+
             <div className={list.formRow2}>
               <Field label="Client name">
                 <Input value={draft.clientName ?? ""} onChange={(e) => setDraft({ ...draft, clientName: e.target.value })} />
